@@ -17,8 +17,19 @@ pub async fn handle_input(app: Arc<Mutex<App>>) -> Result<bool, Box<dyn Error>> 
 }
 
 async fn handle_input_normal(app: Arc<Mutex<App>>, key: KeyEvent) -> Result<bool, Box<dyn Error>> {
+    // Any key other than a second 'g' cancels a pending 'gg'
+    let pending_g = std::mem::take(&mut app.lock().await.pending_g);
+
     match key.modifiers {
         KeyModifiers::NONE => match key.code {
+            KeyCode::Char('g') => {
+                let mut app = app.lock().await;
+                if pending_g {
+                    app.first_assignment();
+                } else {
+                    app.pending_g = true;
+                }
+            }
             KeyCode::Char('j') => app.lock().await.next_assignment(),
             KeyCode::Char('k') => app.lock().await.prev_assignment(),
             KeyCode::Char('q') => {
@@ -45,6 +56,7 @@ async fn handle_input_normal(app: Arc<Mutex<App>>, key: KeyEvent) -> Result<bool
             KeyCode::Char('J') => app.lock().await.next_link(),
             KeyCode::Char('K') => app.lock().await.prev_link(),
             KeyCode::Char('O') => app.lock().await.open_link().await,
+            KeyCode::Char('G') => app.lock().await.last_assignment(),
             _ => (),
         },
         KeyModifiers::CONTROL => match key.code {

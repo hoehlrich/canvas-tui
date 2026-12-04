@@ -29,6 +29,7 @@ pub struct App {
     pub data: Data,
     pub mode: Mode,
     pub courses_state: HashMap<String, bool>,
+    pub pending_g: bool,
 }
 
 impl App {
@@ -48,6 +49,7 @@ impl App {
             data,
             mode: Mode::Normal,
             courses_state,
+            pending_g: false,
         }
     }
 
@@ -221,6 +223,25 @@ impl App {
                 } else {
                     self.prev_assignment();
                 }
+            }
+        }
+    }
+
+    pub fn first_assignment(&mut self) {
+        let first = (0..self.data.assignments.len()).find(|&i| self.assignment_visible(i));
+        self.select_assignment(first);
+    }
+
+    pub fn last_assignment(&mut self) {
+        let last = (0..self.data.assignments.len()).rev().find(|&i| self.assignment_visible(i));
+        self.select_assignment(last);
+    }
+
+    fn select_assignment(&mut self, i: Option<usize>) {
+        self.assignments_state.select(i);
+        if let Some(i) = i {
+            if self.data.assignments[i].links.len() > 0 {
+                self.links_state.select(Some(0));
             }
         }
     }

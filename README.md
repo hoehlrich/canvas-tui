@@ -81,6 +81,8 @@ This section outlines the keyboard shortcuts for navigating the TUI and interact
 | :--- | :--- | :--- |
 | **j** | Move Down | Select the **next** assignment in the list. |
 | **k** | Move Up | Select the **previous** assignment in the list. |
+| **gg** | Go to Top | Select the **first** visible assignment. |
+| **G** | Go to Bottom | Select the **last** visible assignment. |
 | **d** | Toggle Status | Toggles the completion status (done/not done) of the selected assignment. |
 | **o** | Open in Browser | Opens the selected assignment's URL in your default web browser. |
 | **r** | Force Refresh | Forces the application to refresh and fetch the latest data from Canvas. |
