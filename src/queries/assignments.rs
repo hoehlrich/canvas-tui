@@ -47,6 +47,10 @@ async fn perform_query(
         .await?;
     let response_body: Response<get_assignments::ResponseData> = res.json().await?;
 
+    if let Some(errors) = &response_body.errors {
+        return Err(format!("GraphQL errors: {errors:?}").into());
+    }
+
     match response_body.data {
         Some(data) => Ok(data),
         None => Err("No data found".into()),
